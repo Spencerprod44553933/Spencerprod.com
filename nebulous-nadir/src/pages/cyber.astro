@@ -1,54 +1,76 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { cyberI18n } from '../data/site-i18n';
+
+const base = import.meta.env.BASE_URL;
 ---
 
-<Layout title="Cyber" description="Here’s what I’ve been breaking and building. — Spencerprod.">
-	<p class="section-eyebrow">Cyber</p>
-	<h1>Cyber</h1>
-	<p class="section-lede">Here’s what I’ve been breaking and building.</p>
-
-	<p class="ph-callout">
-		<strong>Placeholder content.</strong> Replace these cards with real project titles, screenshots, and links to GitHub or live demos.
+<Layout
+	title="Cyber"
+	titleEs="Cyber"
+	description={cyberI18n.description.en}
+	descriptionEs={cyberI18n.description.es}
+>
+	<p class="section-eyebrow">
+		<span class="i18n-en">{cyberI18n.eyebrow.en}</span>
+		<span class="i18n-es">{cyberI18n.eyebrow.es}</span>
+	</p>
+	<h1>
+		<span class="i18n-en">{cyberI18n.h1.en}</span>
+		<span class="i18n-es">{cyberI18n.h1.es}</span>
+	</h1>
+	<p class="section-lede">
+		<span class="i18n-en">{cyberI18n.lede.en}</span>
+		<span class="i18n-es">{cyberI18n.lede.es}</span>
 	</p>
 
-	<h2 class="ph-block-title">Featured work</h2>
+	<h2 class="ph-block-title">
+		<span class="i18n-en">{cyberI18n.featuredWork.en}</span>
+		<span class="i18n-es">{cyberI18n.featuredWork.es}</span>
+	</h2>
 	<div class="ph-grid">
-		<article class="ph-card">
-			<div class="ph-pills">
-				<span class="ph-pill">Lab</span>
-				<span class="ph-pill">Network</span>
-			</div>
-			<h3>Home network segmentation</h3>
-			<p>
-				Example blurb: VLAN layout, firewall rules, and how you document changes. Swap this for your own project summary.
-			</p>
-		</article>
-		<article class="ph-card">
-			<div class="ph-pills">
-				<span class="ph-pill">Write-up</span>
-				<span class="ph-pill">CTF</span>
-			</div>
-			<h3>Challenge: “Locker” walkthrough</h3>
-			<p>
-				Placeholder for a CTF or bug-bounty style post—tools used, key insight, and what you learned.
-			</p>
-		</article>
-		<article class="ph-card">
-			<div class="ph-pills">
-				<span class="ph-pill">Tooling</span>
-				<span class="ph-pill">WIP</span>
-			</div>
-			<h3>CLI helper: log tail + filter</h3>
-			<p>
-				Short pitch for a script or app you built. Link to <code>README</code> or a demo recording when you publish it.
-			</p>
-		</article>
+		{
+			cyberI18n.cards.map((card) => (
+				<article class="ph-card">
+					<div class="ph-pills">
+						{card.pills.map((pill) => (
+							<span class="ph-pill">
+								<span class="i18n-en">{pill.en}</span>
+								<span class="i18n-es">{pill.es}</span>
+							</span>
+						))}
+					</div>
+					<h3>
+						<span class="i18n-en">{card.title.en}</span>
+						<span class="i18n-es">{card.title.es}</span>
+					</h3>
+					<p>
+						<span class="i18n-en" set:html={card.body.en} />
+						<span class="i18n-es" set:html={card.body.es} />
+					</p>
+					<p class="ph-card-link">
+						<a href={`${base}cyber/${card.slug}/`}>
+							<span class="i18n-en">{cyberI18n.readWriteup.en}</span>
+							<span class="i18n-es">{cyberI18n.readWriteup.es}</span>
+						</a>
+					</p>
+				</article>
+			))
+		}
 	</div>
 
-	<h2 class="ph-block-title">Stack & focus (sample)</h2>
+	<h2 class="ph-block-title">
+		<span class="i18n-en">{cyberI18n.stackTitle.en}</span>
+		<span class="i18n-es">{cyberI18n.stackTitle.es}</span>
+	</h2>
 	<ul class="ph-list">
-		<li>Linux, scripting, and automation</li>
-		<li>Defensive tooling and logging</li>
-		<li>Secure defaults for personal infrastructure</li>
+		{
+			cyberI18n.stackItems.map((item) => (
+				<li>
+					<span class="i18n-en">{item.en}</span>
+					<span class="i18n-es">{item.es}</span>
+				</li>
+			))
+		}
 	</ul>
 </Layout>

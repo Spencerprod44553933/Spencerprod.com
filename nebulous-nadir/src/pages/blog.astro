@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { sportsBlogI18n } from '../data/site-i18n';
 
 const base = import.meta.env.BASE_URL;
 
@@ -17,29 +18,38 @@ const teams = [
 ] as const;
 ---
 
-<Layout title="Sports blog" description="Fully convinced. Occasionally wrong. — Spencerprod.">
-	<p class="section-eyebrow">Sports blog</p>
-	<h1>Sports blog</h1>
-	<p class="section-lede">Fully convinced. Occasionally wrong.</p>
+<Layout
+	title="Sports blog"
+	titleEs="Blog deportivo"
+	description={sportsBlogI18n.description.en}
+	descriptionEs={sportsBlogI18n.description.es}
+>
+	<p class="section-eyebrow">
+		<span class="i18n-en">{sportsBlogI18n.eyebrow.en}</span>
+		<span class="i18n-es">{sportsBlogI18n.eyebrow.es}</span>
+	</p>
+	<h1>
+		<span class="i18n-en">{sportsBlogI18n.h1.en}</span>
+		<span class="i18n-es">{sportsBlogI18n.h1.es}</span>
+	</h1>
+	<p class="section-lede">
+		<span class="i18n-en">{sportsBlogI18n.lede.en}</span>
+		<span class="i18n-es">{sportsBlogI18n.lede.es}</span>
+	</p>
 
-	<h2 class="ph-block-title">Teams & clubs</h2>
+	<h2 class="ph-block-title">
+		<span class="i18n-en">{sportsBlogI18n.teamsHeading.en}</span>
+		<span class="i18n-es">{sportsBlogI18n.teamsHeading.es}</span>
+	</h2>
 	<p class="team-logo-note">
-		Most marks are from <a href="https://commons.wikimedia.org/">Wikimedia Commons</a> (free-licensed media). The Ferrari mark
-		is from <a href="https://simpleicons.org/">Simple Icons</a> (CC0). Club América and AS Roma use simple color placeholders here—replace
-		with official crests if you have rights to use them.
+		<span class="i18n-en" set:html={sportsBlogI18n.logoNoteHtml.en} />
+		<span class="i18n-es" set:html={sportsBlogI18n.logoNoteHtml.es} />
 	</p>
 	<div class="team-logo-grid">
 		{
 			teams.map(({ name, league, file }) => (
 				<div class="team-logo-item">
-					<img
-						src={`${base}logos/${file}`}
-						alt={`${name} logo`}
-						width="72"
-						height="48"
-						loading="lazy"
-						decoding="async"
-					/>
+					<img src={`${base}logos/${file}`} alt="" width="72" height="48" loading="lazy" decoding="async" />
 					<p class="team-name">{name}</p>
 					<p class="team-league">{league}</p>
 				</div>
@@ -48,31 +58,50 @@ const teams = [
 	</div>
 
 	<p class="ph-callout">
-		<strong>Placeholder posts.</strong> In Astro you can use a <code>content</code> collection so each article is its own file under{' '}
-		<code>src/content/blog/</code>.
+		<span class="i18n-en" set:html={sportsBlogI18n.calloutHtml.en} />
+		<span class="i18n-es" set:html={sportsBlogI18n.calloutHtml.es} />
 	</p>
 
-	<section aria-label="Sample posts">
-		<article class="ph-post">
-			<p class="ph-post-meta">March 15, 2026 · Game recap</p>
-			<h3>What changed after halftime</h3>
-			<p>
-				Sample lede: tempo, adjustments, and one player who shifted the floor. Your real post would open with a hook and 2–3 paragraphs.
-			</p>
-		</article>
-		<article class="ph-post">
-			<p class="ph-post-meta">March 8, 2026 · Opinion</p>
-			<h3>Stats I actually trust this season</h3>
-			<p>
-				Placeholder for a longer essay—define your terms, link to sources, and end with a clear takeaway for readers.
-			</p>
-		</article>
-		<article class="ph-post">
-			<p class="ph-post-meta">February 28, 2026 · Notebook</p>
-			<h3>Injury report and lineup guess</h3>
-			<p>
-				Example of a quick notebook-style update you might publish the morning of a game.
-			</p>
-		</article>
+	<section
+		aria-label={sportsBlogI18n.samplePostsAria.en}
+		class="sample-posts-section"
+		data-aria-en={sportsBlogI18n.samplePostsAria.en}
+		data-aria-es={sportsBlogI18n.samplePostsAria.es}
+	>
+		{
+			sportsBlogI18n.posts.map((post) => (
+				<article class="ph-post">
+					<p class="ph-post-meta">
+						<span class="i18n-en">{post.meta.en}</span>
+						<span class="i18n-es">{post.meta.es}</span>
+					</p>
+					<h3>
+						<span class="i18n-en">{post.title.en}</span>
+						<span class="i18n-es">{post.title.es}</span>
+					</h3>
+					<p>
+						<span class="i18n-en">{post.body.en}</span>
+						<span class="i18n-es">{post.body.es}</span>
+					</p>
+				</article>
+			))
+		}
 	</section>
+
+	<script is:inline>
+		(function () {
+			var el = document.querySelector('.sample-posts-section');
+			if (!el) return;
+			var en = el.getAttribute('data-aria-en') || '';
+			var es = el.getAttribute('data-aria-es') || '';
+			function sync() {
+				var lang = document.documentElement.getAttribute('data-site-lang') || 'en';
+				el.setAttribute('aria-label', lang === 'es' ? es : en);
+			}
+			window.addEventListener('site-lang-change', function (e) {
+				if (e.detail && e.detail.lang) sync();
+			});
+			sync();
+		})();
+	</script>
 </Layout>

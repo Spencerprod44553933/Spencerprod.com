@@ -1,0 +1,130 @@
+---
+import Layout from './Layout.astro';
+import { cyberI18n } from '../data/site-i18n';
+
+interface Props {
+	frontmatter: {
+		title: string;
+		titleEs?: string;
+		description: string;
+		descriptionEs?: string;
+		eyebrow?: string;
+	};
+}
+
+const { frontmatter } = Astro.props;
+const base = import.meta.env.BASE_URL;
+---
+
+<Layout
+	title={frontmatter.title}
+	titleEs={frontmatter.titleEs}
+	description={frontmatter.description}
+	descriptionEs={frontmatter.descriptionEs}
+>
+	<p class="writeup-back">
+		<a href={`${base}cyber/`}>
+			<span class="i18n-en">{cyberI18n.backToCyber.en}</span>
+			<span class="i18n-es">{cyberI18n.backToCyber.es}</span>
+		</a>
+	</p>
+	{frontmatter.eyebrow && <p class="section-eyebrow">{frontmatter.eyebrow}</p>}
+	<h1>
+		<span class="i18n-en">{frontmatter.title}</span>
+		<span class="i18n-es">{frontmatter.titleEs ?? frontmatter.title}</span>
+	</h1>
+	<p class="ph-callout i18n-es">{cyberI18n.englishOnly.es}</p>
+	<article class="writeup">
+		<slot />
+	</article>
+	<p class="writeup-back">
+		<a href={`${base}cyber/`}>
+			<span class="i18n-en">{cyberI18n.backToCyber.en}</span>
+			<span class="i18n-es">{cyberI18n.backToCyber.es}</span>
+		</a>
+	</p>
+</Layout>
+
+<style is:global>
+	.writeup-back {
+		font-family: var(--font-mono);
+		font-size: 0.8125rem;
+		margin: 0 0 1.5rem;
+	}
+
+	.writeup {
+		max-width: 46rem;
+	}
+
+	.writeup h2 {
+		margin-top: 2.75rem;
+		padding-top: 1rem;
+		border-top: 1px solid var(--border);
+	}
+
+	.writeup h3 {
+		font-size: 1.1rem;
+		margin: 1.75rem 0 0.5rem;
+	}
+
+	.writeup ul,
+	.writeup ol {
+		padding-left: 1.35rem;
+		margin: 0 0 1rem;
+	}
+
+	.writeup li {
+		margin-bottom: 0.35rem;
+	}
+
+	.writeup pre {
+		font-family: var(--font-mono);
+		font-size: 0.85rem;
+		line-height: 1.5;
+		padding: 1rem 1.15rem;
+		border-radius: 8px;
+		border: 1px solid var(--border);
+		overflow-x: auto;
+		margin: 0 0 1.25rem;
+	}
+
+	.writeup pre code {
+		padding: 0;
+		border: none;
+		background: none;
+		font-size: inherit;
+	}
+
+	.writeup table {
+		width: 100%;
+		border-collapse: collapse;
+		font-size: 0.9rem;
+		margin: 0 0 1.5rem;
+		display: block;
+		overflow-x: auto;
+	}
+
+	.writeup th,
+	.writeup td {
+		text-align: left;
+		vertical-align: top;
+		padding: 0.5rem 0.65rem;
+		border: 1px solid var(--border);
+	}
+
+	.writeup th {
+		background: var(--surface);
+		font-weight: 600;
+	}
+
+	.writeup blockquote {
+		margin: 0 0 1.25rem;
+		padding: 0.75rem 1.1rem;
+		border-left: 3px solid var(--text);
+		background: var(--surface);
+	}
+
+	.writeup blockquote p:last-child {
+		margin-bottom: 0;
+	}
+</style>

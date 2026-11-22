@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { musicI18n } from '../data/site-i18n';
 import { sectionUrl } from '../lib/paths';
 import { SOUNDCLOUD_PROFILES } from '../data/soundcloud-profiles';
 import merged from '../data/merged-tracks.json';
@@ -19,13 +20,12 @@ type MergedTrack = {
 };
 
 const rawTracks = merged.tracks as MergedTrack[];
-/** Oldest → newest for initial paint + “Oldest first” default */
 const tracksAsc = [...rawTracks].sort(
 	(a, b) => new Date(a.publishedAt).getTime() - new Date(b.publishedAt).getTime(),
 );
 
-function formatDate(iso: string) {
-	return new Date(iso).toLocaleDateString('en-US', {
+function formatDate(iso: string, locale: 'en-US' | 'es-MX') {
+	return new Date(iso).toLocaleDateString(locale, {
 		year: 'numeric',
 		month: 'short',
 		day: 'numeric',
@@ -36,41 +36,80 @@ function formatDate(iso: string) {
 function platformLabel(p: string) {
 	return p === 'youtube' ? 'YouTube' : p === 'soundcloud' ? 'SoundCloud' : p;
 }
+
+const fetchedEn = formatDate(merged.fetchedAt, 'en-US');
+const fetchedEs = formatDate(merged.fetchedAt, 'es-MX');
+const metaLineEn = musicI18n.metaCombined.en(merged.source, fetchedEn);
+const metaLineEs = musicI18n.metaCombined.es(merged.source, fetchedEs);
 ---
 
-<Layout title="My Music" description="Songs I made in my bedroom at weird hours. — Spencerprod.">
-	<p class="section-eyebrow">My Music</p>
-	<h1>My Music</h1>
-	<p class="section-lede">Songs I made in my bedroom at weird hours.</p>
+<Layout
+	title="My Music"
+	titleEs="Mi música"
+	description={musicI18n.description.en}
+	descriptionEs={musicI18n.description.es}
+>
+	<p class="section-eyebrow">
+		<span class="i18n-en">{musicI18n.eyebrow.en}</span>
+		<span class="i18n-es">{musicI18n.eyebrow.es}</span>
+	</p>
+	<h1>
+		<span class="i18n-en">{musicI18n.h1.en}</span>
+		<span class="i18n-es">{musicI18n.h1.es}</span>
+	</h1>
+	<p class="section-lede">
+		<span class="i18n-en">{musicI18n.lede.en}</span>
+		<span class="i18n-es">{musicI18n.lede.es}</span>
+	</p>
 
 	<p class="music-meta">
-		<strong>{tracksAsc.length}</strong> tracks
+		<strong>{tracksAsc.length}</strong>{' '}
+		<span class="i18n-en">{musicI18n.tracksLabel.en}</span>
+		<span class="i18n-es">{musicI18n.tracksLabel.es}</span>
 		<span class="music-meta-sep" aria-hidden="true">·</span>
 		<span class="music-meta-sub">
-			Combined from YouTube and SoundCloud. Data from build ({merged.source}); refreshed{' '}
-			<time datetime={merged.fetchedAt}>{formatDate(merged.fetchedAt)}</time> (UTC).
+			<span class="i18n-en">{metaLineEn}</span>
+			<span class="i18n-es">{metaLineEs}</span>
 		</span>
 	</p>
 
-	<div class="music-sort" role="group" aria-label="Sort order">
-		<span class="music-sort-label">Order:</span>
+	<div
+		class="music-sort"
+		role="group"
+		aria-label={musicI18n.sortAria.en}
+		data-aria-en={musicI18n.sortAria.en}
+		data-aria-es={musicI18n.sortAria.es}
+	>
+		<span class="music-sort-label">
+			<span class="i18n-en">{musicI18n.orderLabel.en}</span>
+			<span class="i18n-es">{musicI18n.orderLabel.es}</span>
+		</span>
 		<button type="button" class="music-sort-btn is-active" data-music-sort="asc" aria-pressed="true">
-			Oldest first
+			<span class="i18n-en">{musicI18n.oldestFirst.en}</span>
+			<span class="i18n-es">{musicI18n.oldestFirst.es}</span>
 		</button>
 		<button type="button" class="music-sort-btn" data-music-sort="desc" aria-pressed="false">
-			Newest first
+			<span class="i18n-en">{musicI18n.newestFirst.en}</span>
+			<span class="i18n-es">{musicI18n.newestFirst.es}</span>
 		</button>
 	</div>
 
 	<p class="music-channel-cta">
 		<a class="music-channel-btn" href={YOUTUBE_CHANNEL_URL} target="_blank" rel="noopener noreferrer">
-			Spencer Prod on YouTube
+			<span class="i18n-en">{musicI18n.youtubeCta.en}</span>
+			<span class="i18n-es">{musicI18n.youtubeCta.es}</span>
 		</a>
 		<span class="music-channel-hint">@spencerprod4939</span>
 	</p>
 
-	<h2 class="ph-block-title">SoundCloud profiles</h2>
-	<p class="music-sc-intro">Additional releases across these accounts (included in the list above when API keys are set at build time):</p>
+	<h2 class="ph-block-title">
+		<span class="i18n-en">{musicI18n.soundcloudHeading.en}</span>
+		<span class="i18n-es">{musicI18n.soundcloudHeading.es}</span>
+	</h2>
+	<p class="music-sc-intro">
+		<span class="i18n-en">{musicI18n.soundcloudIntro.en}</span>
+		<span class="i18n-es">{musicI18n.soundcloudIntro.es}</span>
+	</p>
 	<ul class="music-sc-list">
 		{
 			SOUNDCLOUD_PROFILES.map(({ href, label }) => (
@@ -83,11 +122,13 @@ function platformLabel(p: string) {
 		}
 	</ul>
 
-	<h2 class="ph-block-title">All releases</h2>
+	<h2 class="ph-block-title">
+		<span class="i18n-en">{musicI18n.allReleases.en}</span>
+		<span class="i18n-es">{musicI18n.allReleases.es}</span>
+	</h2>
 	<p class="music-feed-note">
-		<strong>Play here</strong> expands an inline player (loads third-party embed). <strong>Open</strong> goes to YouTube or SoundCloud.
-		Builds merge public YouTube + SoundCloud data without API keys (see <code>scripts/fetch-music.mjs</code>).
-		Optional <code>YOUTUBE_API_KEY</code> / <code>SOUNDCLOUD_CLIENT_ID</code> in Actions or <code>.env</code> use the official APIs instead — <code>nebulous-nadir/.env.example</code>.
+		<span class="i18n-en" set:html={musicI18n.feedNoteHtml.en} />
+		<span class="i18n-es" set:html={musicI18n.feedNoteHtml.es} />
 	</p>
 
 	<ul class="music-track-list" id="music-track-list">
@@ -115,7 +156,10 @@ function platformLabel(p: string) {
 					<div class="music-track-body">
 						<p class="music-track-meta">
 							<span class:list={['music-badge', `music-badge--${t.platform}`]}>{platformLabel(t.platform)}</span>
-							<span class="music-track-date">{formatDate(t.publishedAt)}</span>
+							<span class="music-track-date">
+								<span class="i18n-en">{formatDate(t.publishedAt, 'en-US')}</span>
+								<span class="i18n-es">{formatDate(t.publishedAt, 'es-MX')}</span>
+							</span>
 						</p>
 						<h3 class="music-track-title">
 							<a href={t.watchUrl} target="_blank" rel="noopener noreferrer">
@@ -124,11 +168,24 @@ function platformLabel(p: string) {
 						</h3>
 						<p class="music-track-open">
 							<a href={t.watchUrl} target="_blank" rel="noopener noreferrer">
-								{t.platform === 'youtube' ? 'Open on YouTube →' : 'Open on SoundCloud →'}
+								{t.platform === 'youtube' ? (
+									<>
+										<span class="i18n-en">{musicI18n.openYoutube.en}</span>
+										<span class="i18n-es">{musicI18n.openYoutube.es}</span>
+									</>
+								) : (
+									<>
+										<span class="i18n-en">{musicI18n.openSoundcloud.en}</span>
+										<span class="i18n-es">{musicI18n.openSoundcloud.es}</span>
+									</>
+								)}
 							</a>
 						</p>
 						<details class="music-details">
-							<summary class="music-details-summary">Play here</summary>
+							<summary class="music-details-summary">
+								<span class="i18n-en">{musicI18n.playHere.en}</span>
+								<span class="i18n-es">{musicI18n.playHere.es}</span>
+							</summary>
 							<div class="music-embed-wrap">
 								{t.platform === 'youtube' ? (
 									<iframe
@@ -162,8 +219,32 @@ function platformLabel(p: string) {
 	</ul>
 
 	<p class="music-blog-footer">
-		For record opinions and hot takes — <a href={sectionUrl(base, 'music/blog')}>Music blog</a>.
+		<span class="i18n-en">
+			{musicI18n.footerBefore.en}
+			<a href={sectionUrl(base, 'music/blog')}>{musicI18n.footerLink.en}</a>.
+		</span>
+		<span class="i18n-es">
+			{musicI18n.footerBefore.es}
+			<a href={sectionUrl(base, 'music/blog')}>{musicI18n.footerLink.es}</a>.
+		</span>
 	</p>
+
+	<script is:inline>
+		(function () {
+			var sort = document.querySelector('.music-sort');
+			if (!sort) return;
+			var en = sort.getAttribute('data-aria-en') || '';
+			var es = sort.getAttribute('data-aria-es') || '';
+			function syncSortAria() {
+				var lang = document.documentElement.getAttribute('data-site-lang') || 'en';
+				sort.setAttribute('aria-label', lang === 'es' ? es : en);
+			}
+			window.addEventListener('site-lang-change', function () {
+				syncSortAria();
+			});
+			syncSortAria();
+		})();
+	</script>
 </Layout>
 
 <script>
@@ -172,7 +253,7 @@ function platformLabel(p: string) {
 		if (!ul) return;
 		const buttons = document.querySelectorAll('[data-music-sort]');
 
-		function sort(order) {
+		function sort(order: string) {
 			const items = Array.from(ul.querySelectorAll('[data-published]'));
 			items.sort((a, b) => {
 				const ta = Number(a.getAttribute('data-published'));

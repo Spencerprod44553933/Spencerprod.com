@@ -1,16 +1,30 @@
 ---
+import { langToggleI18n } from '../data/site-i18n';
 import { SITE_LANG_STORAGE_KEY } from '../lib/lang-preference';
 ---
 
-<div class="lang-toggle" role="group" aria-label="Language">
+<div class="lang-toggle" role="group" aria-label={langToggleI18n.groupAria.en}>
 	<button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
 	<button type="button" class="lang-btn" data-lang="es" aria-pressed="false">ES</button>
 </div>
 
-<script is:inline define:vars={{ storageKey: SITE_LANG_STORAGE_KEY }}>
+<script
+	is:inline
+	define:vars={{
+		storageKey: SITE_LANG_STORAGE_KEY,
+		ariaEn: langToggleI18n.groupAria.en,
+		ariaEs: langToggleI18n.groupAria.es,
+	}}
+>
 	(function () {
 		function currentLang() {
 			return document.documentElement.getAttribute('data-site-lang') || 'en';
+		}
+
+		function syncGroupAria(lang) {
+			document.querySelectorAll('.lang-toggle').forEach(function (group) {
+				group.setAttribute('aria-label', lang === 'es' ? ariaEs : ariaEn);
+			});
 		}
 
 		function apply(lang) {
@@ -25,6 +39,7 @@ import { SITE_LANG_STORAGE_KEY } from '../lib/lang-preference';
 				var on = btn.getAttribute('data-lang') === lang;
 				btn.setAttribute('aria-pressed', on ? 'true' : 'false');
 			});
+			syncGroupAria(lang);
 		}
 
 		document.querySelectorAll('.lang-toggle [data-lang]').forEach(function (btn) {
@@ -38,6 +53,7 @@ import { SITE_LANG_STORAGE_KEY } from '../lib/lang-preference';
 			var on = btn.getAttribute('data-lang') === initial;
 			btn.setAttribute('aria-pressed', on ? 'true' : 'false');
 		});
+		syncGroupAria(initial);
 	})();
 </script>
 

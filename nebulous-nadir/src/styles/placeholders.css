@@ -63,6 +63,14 @@
 	line-height: 1.55;
 }
 
+.ph-card p.ph-card-link {
+	margin-top: 0.9rem;
+	opacity: 1;
+	font-family: var(--font-mono);
+	font-size: 0.8125rem;
+	font-weight: 500;
+}
+
 .ph-pills {
 	display: flex;
 	flex-wrap: wrap;

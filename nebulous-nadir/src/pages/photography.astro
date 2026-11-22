@@ -1,41 +1,47 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { photographyI18n } from '../data/site-i18n';
 ---
 
-<Layout title="Photography" description="The world as I catch it. — Spencerprod.">
-	<p class="section-eyebrow">Photography</p>
-	<h1>Photography</h1>
-	<p class="section-lede">The world as I catch it.</p>
-
-	<p class="ph-callout">
-		<strong>Placeholder grid.</strong> Put files in <code>src/assets/photos/</code> (or similar), then map over them or hand-place each shot with alt text.
+<Layout
+	title="Photography"
+	titleEs="Fotografía"
+	description={photographyI18n.description.en}
+	descriptionEs={photographyI18n.description.es}
+>
+	<p class="section-eyebrow">
+		<span class="i18n-en">{photographyI18n.eyebrow.en}</span>
+		<span class="i18n-es">{photographyI18n.eyebrow.es}</span>
+	</p>
+	<h1>
+		<span class="i18n-en">{photographyI18n.h1.en}</span>
+		<span class="i18n-es">{photographyI18n.h1.es}</span>
+	</h1>
+	<p class="section-lede">
+		<span class="i18n-en">{photographyI18n.lede.en}</span>
+		<span class="i18n-es">{photographyI18n.lede.es}</span>
 	</p>
 
-	<h2 class="ph-block-title">Selected work</h2>
+	<p class="ph-callout">
+		<span class="i18n-en" set:html={photographyI18n.calloutHtml.en} />
+		<span class="i18n-es" set:html={photographyI18n.calloutHtml.es} />
+	</p>
+
+	<h2 class="ph-block-title">
+		<span class="i18n-en">{photographyI18n.selectedWork.en}</span>
+		<span class="i18n-es">{photographyI18n.selectedWork.es}</span>
+	</h2>
 	<div class="ph-grid">
-		<figure class="ph-card">
-			<div class="ph-visual ph-visual--square" aria-hidden="true"></div>
-			<figcaption class="ph-caption">Street — morning light</figcaption>
-		</figure>
-		<figure class="ph-card">
-			<div class="ph-visual ph-visual--square" aria-hidden="true"></div>
-			<figcaption class="ph-caption">Portrait study</figcaption>
-		</figure>
-		<figure class="ph-card">
-			<div class="ph-visual ph-visual--square" aria-hidden="true"></div>
-			<figcaption class="ph-caption">Landscape, 35mm</figcaption>
-		</figure>
-		<figure class="ph-card">
-			<div class="ph-visual ph-visual--square" aria-hidden="true"></div>
-			<figcaption class="ph-caption">Event / crowd</figcaption>
-		</figure>
-		<figure class="ph-card">
-			<div class="ph-visual ph-visual--square" aria-hidden="true"></div>
-			<figcaption class="ph-caption">Still life</figcaption>
-		</figure>
-		<figure class="ph-card">
-			<div class="ph-visual ph-visual--square" aria-hidden="true"></div>
-			<figcaption class="ph-caption">Night exposure</figcaption>
-		</figure>
+		{
+			photographyI18n.captions.map((cap) => (
+				<figure class="ph-card">
+					<div class="ph-visual ph-visual--square" aria-hidden="true" />
+					<figcaption class="ph-caption">
+						<span class="i18n-en">{cap.en}</span>
+						<span class="i18n-es">{cap.es}</span>
+					</figcaption>
+				</figure>
+			))
+		}
 	</div>
 </Layout>

@@ -30,35 +30,17 @@ function pillClass(pill: NonNullable<ReviewTrack['pill']>): string {
 }
 ---
 
-<Layout title={reviewUi.en.pageTitle} description={reviewUi.en.description}>
+<Layout
+	title={reviewUi.en.pageTitle}
+	titleEs={reviewUi.es.pageTitle}
+	description={reviewUi.en.description}
+	descriptionEs={reviewUi.es.description}
+>
 	<link
 		slot="head-extra"
 		rel="stylesheet"
 		href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600;1,700&family=Source+Serif+4:opsz,wght@8..60,300;8..60,400&display=swap"
 	/>
-
-	<script
-		is:inline
-		define:vars={{
-			titleEn: reviewUi.en.pageTitle,
-			titleEs: reviewUi.es.pageTitle,
-			descEn: reviewUi.en.description,
-			descEs: reviewUi.es.description,
-		}}
-	>
-		(function () {
-			var suffix = ' · Spencerprod';
-			function setDocLang(lang) {
-				document.title = (lang === 'es' ? titleEs : titleEn) + suffix;
-				var m = document.querySelector('meta[name="description"]');
-				if (m) m.setAttribute('content', lang === 'es' ? descEs : descEn);
-			}
-			window.addEventListener('site-lang-change', function (e) {
-				if (e.detail && e.detail.lang) setDocLang(e.detail.lang);
-			});
-			setDocLang(document.documentElement.getAttribute('data-site-lang') || 'en');
-		})();
-	</script>
 
 	<p class="section-eyebrow">
 		<span class="i18n-en">{reviewUi.en.eyebrow}</span>

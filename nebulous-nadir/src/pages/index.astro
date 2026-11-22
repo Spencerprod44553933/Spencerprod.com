@@ -1,47 +1,46 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { homeI18n } from '../data/site-i18n';
 import { sectionUrl } from '../lib/paths';
 
 const base = import.meta.env.BASE_URL;
+
+const cardHrefs = ['cyber', 'music', 'music/blog', 'blog', 'photography'] as const;
 ---
 
 <Layout
 	title="Spencerprod"
-	description="Many things. One site — cyber projects, original music, sports rants, photography, and opinions."
+	titleEs="Spencerprod"
+	description={homeI18n.description.en}
+	descriptionEs={homeI18n.description.es}
 >
 	<section class="hero">
-		<h1>Many things. One site</h1>
+		<h1>
+			<span class="i18n-en">{homeI18n.heroTitle.en}</span>
+			<span class="i18n-es">{homeI18n.heroTitle.es}</span>
+		</h1>
 		<p class="section-lede">
-			Cyber projects, original music, sports rants, photography, and opinions I’ll stand behind.
+			<span class="i18n-en">{homeI18n.heroLede.en}</span>
+			<span class="i18n-es">{homeI18n.heroLede.es}</span>
 		</p>
 	</section>
 
 	<section class="grid">
-		<a class="card" href={sectionUrl(base, 'cyber')}>
-			<span class="card-label">01</span>
-			<h2>Cyber</h2>
-			<p>Here’s what I’ve been breaking and building.</p>
-		</a>
-		<a class="card" href={sectionUrl(base, 'music')}>
-			<span class="card-label">02</span>
-			<h2>My Music</h2>
-			<p>Songs I made in my bedroom at weird hours.</p>
-		</a>
-		<a class="card" href={sectionUrl(base, 'music/blog')}>
-			<span class="card-label">03</span>
-			<h2>Music blog</h2>
-			<p>Hot takes. Correct takes. Mine.</p>
-		</a>
-		<a class="card" href={sectionUrl(base, 'blog')}>
-			<span class="card-label">04</span>
-			<h2>Sports blog</h2>
-			<p>Fully convinced. Occasionally wrong.</p>
-		</a>
-		<a class="card" href={sectionUrl(base, 'photography')}>
-			<span class="card-label">05</span>
-			<h2>Photography</h2>
-			<p>The world as I catch it.</p>
-		</a>
+		{
+			homeI18n.cards.map((card, i) => (
+				<a class="card" href={sectionUrl(base, cardHrefs[i])}>
+					<span class="card-label">{String(i + 1).padStart(2, '0')}</span>
+					<h2>
+						<span class="i18n-en">{card.title.en}</span>
+						<span class="i18n-es">{card.title.es}</span>
+					</h2>
+					<p>
+						<span class="i18n-en">{card.body.en}</span>
+						<span class="i18n-es">{card.body.es}</span>
+					</p>
+				</a>
+			))
+		}
 	</section>
 </Layout>
 
